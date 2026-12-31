@@ -11,7 +11,7 @@ Several of Django's built-in views are documented in
 Serving files in development
 ============================
 
-.. function:: static.serve(request, path, document_root, show_indexes=False)
+.. function:: static.serve(request, path, document_root=None, show_indexes=False)
 
 There may be files other than your project's static assets that, for
 convenience, you'd like to have Django serve for you in local development.

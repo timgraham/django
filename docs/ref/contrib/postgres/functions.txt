@@ -10,7 +10,7 @@ All of these functions are available from the
 ``RandomUUID``
 ==============
 
-.. class:: RandomUUID()
+.. class:: RandomUUID(**extra)
 
 Returns a version 4 UUID.
 
@@ -29,7 +29,7 @@ Usage example:
 ``TransactionNow``
 ==================
 
-.. class:: TransactionNow()
+.. class:: TransactionNow(**extra)
 
 Returns the date and time on the database server that the current transaction
 started. If you are not in a transaction it will return the date and time of

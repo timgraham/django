@@ -473,7 +473,7 @@ Then, inherit from the ``MsgTestCase`` in your tests.
 
 .. module:: django.contrib.messages.test
 
-.. method:: MessagesTestMixin.assertMessages(response, expected_messages, ordered=True)
+.. method:: MessagesTestMixin.assertMessages(response, expected_messages, *, ordered=True)
 
     Asserts that :mod:`~django.contrib.messages` added to the :class:`response
     <django.http.HttpResponse>` matches ``expected_messages``.

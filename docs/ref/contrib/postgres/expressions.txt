@@ -11,7 +11,7 @@ These expressions are available from the
 ``ArraySubquery()`` expressions
 ===============================
 
-.. class:: ArraySubquery(queryset)
+.. class:: ArraySubquery(queryset, **kwargs)
 
 ``ArraySubquery`` is a :class:`~django.db.models.Subquery` that uses the
 PostgreSQL ``ARRAY`` constructor to build a list of values from the queryset,

@@ -129,7 +129,7 @@ function::
 Registering custom filters
 --------------------------
 
-.. method:: django.template.Library.filter()
+.. method:: django.template.Library.filter(name=None, filter_func=None, **flags)
 
 Once you've written your filter definition, you need to register it with
 your ``Library`` instance, to make it available to Django's template language::
@@ -165,7 +165,7 @@ are described in :ref:`filters and auto-escaping <filters-auto-escaping>` and
 Template filters that expect strings
 ------------------------------------
 
-.. method:: django.template.defaultfilters.stringfilter()
+.. method:: django.template.defaultfilters.stringfilter(func)
 
 If you're writing a template filter that only expects a string as the first
 argument, you should use the decorator ``stringfilter``. This will
@@ -401,7 +401,7 @@ scratch for those cases when the shortcuts aren't powerful enough.
 Simple tags
 -----------
 
-.. method:: django.template.Library.simple_tag()
+.. method:: django.template.Library.simple_tag(func=None, takes_context=None, name=None)
 
 Many template tags take a number of arguments -- strings or template variables
 -- and return a result after doing some processing based solely on
@@ -503,7 +503,7 @@ you see fit:
 Simple block tags
 -----------------
 
-.. method:: django.template.Library.simple_block_tag()
+.. method:: django.template.Library.simple_block_tag(func=None, takes_context=None, name=None, end_name=None)
 
 When a section of rendered template needs to be passed into a custom tag,
 Django provides the ``simple_block_tag`` helper function to accomplish this.
@@ -689,7 +689,7 @@ The following HTML is produced as the rendered output:
 Inclusion tags
 --------------
 
-.. method:: django.template.Library.inclusion_tag()
+.. method:: django.template.Library.inclusion_tag(filename, func=None, takes_context=None, name=None)
 
 Another common type of template tag is the type that displays some data by
 rendering *another* template. For example, Django's admin interface uses custom

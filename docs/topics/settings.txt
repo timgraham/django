@@ -186,7 +186,7 @@ pointing to a settings module.
 In these cases, you can configure Django's settings manually. Do this by
 calling:
 
-.. function:: django.conf.settings.configure(default_settings, **settings)
+.. function:: django.conf.settings.configure(default_settings=global_settings, **options)
 
 Example::
 

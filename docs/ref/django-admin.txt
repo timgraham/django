@@ -2189,11 +2189,11 @@ For commands using ``stdout`` you can pipe the output to ``black`` if needed:
 Running management commands from your code
 ==========================================
 
-.. function:: django.core.management.call_command(name, *args, **options)
+.. function:: django.core.management.call_command(command_name, *args, **options)
 
 To call a management command from code use ``call_command()``.
 
-``name``
+``command_name``
   the name of the command to call or a command object. Passing the name is
   preferred unless the object is required for testing.
 

@@ -101,7 +101,7 @@ Keep in mind that each of these values can be an expression.
 ``Case``
 --------
 
-.. class:: Case(*cases, **extra)
+.. class:: Case(*cases, default=None, output_field=None, **extra)
 
 A ``Case()`` expression is like the :keyword:`if` ... :keyword:`elif` ...
 :keyword:`else` statement in ``Python``. Each ``condition`` in the provided

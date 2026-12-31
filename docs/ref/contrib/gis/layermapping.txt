@@ -91,7 +91,7 @@ defined for the layer, use the ``source_srs`` keyword with a
 ``LayerMapping`` API
 ====================
 
-.. class:: LayerMapping(model, data_source, mapping, layer=0, source_srs=None, encoding=None, transaction_mode='commit_on_success', transform=True, unique=True, using='default')
+.. class:: LayerMapping(model, data, mapping, layer=0, source_srs=None, encoding='utf-8', transaction_mode='commit_on_success', transform=True, unique=None, using=None)
 
 The following are the arguments and keywords that may be used during
 instantiation of ``LayerMapping`` objects.
@@ -101,7 +101,7 @@ Argument           Description
 =================  =========================================================
 ``model``          The geographic model, *not* an instance.
 
-``data_source``    The path to the OGR-supported data source file
+``data``           The path to the OGR-supported data source file
                    (e.g., a shapefile). Also accepts
                    :class:`django.contrib.gis.gdal.DataSource` instances.
 
@@ -146,7 +146,9 @@ Keyword Arguments
                        the transaction mode to be ``'autocommit'``.
 
 ``using``              Sets the database to use when importing spatial data.
-                       Default is ``'default'``.
+                       Defaults to the database that the :ref:`database
+                       router <topics-db-multi-db-routing>` selects for
+                       writes to ``model``.
 =====================  =====================================================
 
 ``save()`` Keyword Arguments

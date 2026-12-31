@@ -13,7 +13,7 @@ Fields
 ``SimpleArrayField``
 --------------------
 
-.. class:: SimpleArrayField(base_field, delimiter=',', max_length=None, min_length=None)
+.. class:: SimpleArrayField(base_field, *, delimiter=',', max_length=None, min_length=None, **kwargs)
 
     A field which maps to an array. It is represented by an HTML ``<input>``.
 
@@ -90,7 +90,7 @@ Fields
 ``SplitArrayField``
 -------------------
 
-.. class:: SplitArrayField(base_field, size, remove_trailing_nulls=False)
+.. class:: SplitArrayField(base_field, size, *, remove_trailing_nulls=False, **kwargs)
 
     This field handles arrays by reproducing the underlying field a fixed
     number of times.

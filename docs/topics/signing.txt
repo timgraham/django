@@ -182,7 +182,7 @@ created within a specified period of time:
     >>> signer.unsign(value, max_age=timedelta(seconds=20))
     'hello'
 
-.. class:: TimestampSigner(*, key=None, sep=':', salt=None, algorithm='sha256')
+.. class:: TimestampSigner(*, key=None, sep=':', salt=None, algorithm=None, fallback_keys=None)
 
     .. method:: sign(value)
 

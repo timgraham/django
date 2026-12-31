@@ -143,7 +143,7 @@ Multiple object mixins
         Returns the number of items to paginate by, or ``None`` for no
         pagination. By default this returns the value of :attr:`paginate_by`.
 
-    .. method:: get_paginator(queryset, per_page, orphans=0, allow_empty_first_page=True)
+    .. method:: get_paginator(queryset, per_page, orphans=0, allow_empty_first_page=True, **kwargs)
 
         Returns an instance of the paginator to use for this view. By default,
         instantiates an instance of :attr:`paginator_class`.
@@ -172,7 +172,7 @@ Multiple object mixins
         appended. For example, the model ``Article`` would have a
         context object named ``article_list``.
 
-    .. method:: get_context_data(**kwargs)
+    .. method:: get_context_data(*, object_list=None, **kwargs)
 
         Returns context data for displaying the list of objects.
 

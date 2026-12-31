@@ -1400,7 +1400,7 @@ values are stored as null.
 ``ImageField``
 --------------
 
-.. class:: ImageField(upload_to=None, height_field=None, width_field=None, max_length=100, **options)
+.. class:: ImageField(upload_to='', width_field=None, height_field=None, max_length=100, **options)
 
 Inherits all attributes and methods from :class:`FileField`, and also provides
 ``height`` and ``width`` attributes. No additional image-specific validation is

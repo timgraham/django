@@ -529,9 +529,10 @@ behavior. This class defines the ``run_tests()`` entry point, plus a
 selection of other methods that are used by ``run_tests()`` to set up, execute
 and tear down the test suite.
 
-.. class:: DiscoverRunner(pattern='test*.py', top_level=None, verbosity=1, interactive=True, failfast=False, keepdb=False, reverse=False, debug_mode=False, debug_sql=False, parallel=0, tags=None, exclude_tags=None, test_name_patterns=None, pdb=False, buffer=False, enable_faulthandler=True, timing=True, shuffle=False, logger=None, durations=None, **kwargs)
+.. class:: DiscoverRunner(pattern=None, top_level=None, verbosity=1, interactive=True, failfast=False, keepdb=False, reverse=False, debug_mode=False, debug_sql=False, parallel=0, tags=None, exclude_tags=None, test_name_patterns=None, pdb=False, buffer=False, enable_faulthandler=True, timing=False, shuffle=False, logger=None, durations=None, **kwargs)
 
-    ``DiscoverRunner`` will search for tests in any file matching ``pattern``.
+    ``DiscoverRunner`` will search for tests in any file matching ``pattern``,
+    which defaults to ``'test*.py'``.
 
     ``top_level`` can be used to specify the directory containing your
     top-level Python modules. Usually Django can figure this out automatically,
@@ -784,7 +785,7 @@ utility methods in the ``django.test.utils`` module.
     :ref:`serialized_rollback <test-case-serialized-rollback>` feature. If
     it's not provided, it defaults to ``aliases``.
 
-.. function:: teardown_databases(old_config, parallel=0, keepdb=False)
+.. function:: teardown_databases(old_config, verbosity, parallel=0, keepdb=False)
 
     Destroys the test databases, restoring pre-test conditions.
 
@@ -835,7 +836,7 @@ can be useful during testing.
         :func:`serialize_db_to_string` but it was deprecated as it could result
         in queries against non-test databases during serialization.
 
-.. function:: destroy_test_db(old_database_name, verbosity=1, keepdb=False)
+.. function:: destroy_test_db(old_database_name=None, verbosity=1, keepdb=False, suffix=None)
 
     Destroys the database whose name is the value of :setting:`NAME` in
     :setting:`DATABASES`, and sets :setting:`NAME` to the value of

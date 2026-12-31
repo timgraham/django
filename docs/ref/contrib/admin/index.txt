@@ -123,7 +123,7 @@ Other topics
 The ``register`` decorator
 --------------------------
 
-.. function:: register(*models, site=django.contrib.admin.sites.site)
+.. function:: register(*models, site=None)
 
     There is also a decorator for registering your ``ModelAdmin`` classes::
 
@@ -137,7 +137,7 @@ The ``register`` decorator
 
     It's given one or more model classes to register with the ``ModelAdmin``.
     If you're using a custom :class:`AdminSite`, pass it using the ``site``
-    keyword argument::
+    keyword argument (the default site is used if it's omitted)::
 
         from django.contrib import admin
         from .models import Author, Editor, Reader
@@ -1783,7 +1783,7 @@ default templates used by the :class:`ModelAdmin` views:
     ``ModelAdmin`` views have ``model_admin`` attributes. Other
     ``AdminSite`` views have ``admin_site`` attributes.
 
-.. method:: ModelAdmin.get_form(request, obj=None, **kwargs)
+.. method:: ModelAdmin.get_form(request, obj=None, change=False, **kwargs)
 
     Returns a :class:`~django.forms.ModelForm` class for use in the admin add
     and change views, see :meth:`add_view` and :meth:`change_view`.

@@ -24,7 +24,7 @@ it is needed, later in the response process.
 ``SimpleTemplateResponse`` objects
 ==================================
 
-.. class:: SimpleTemplateResponse()
+.. class:: SimpleTemplateResponse
 
 Attributes
 ----------
@@ -112,7 +112,7 @@ Methods
 
     Override this method in order to customize template loading.
 
-.. method:: SimpleTemplateResponse.add_post_render_callback()
+.. method:: SimpleTemplateResponse.add_post_render_callback(callback)
 
     Add a callback that will be invoked after rendering has taken
     place. This hook can be used to defer certain processing
@@ -143,7 +143,7 @@ Methods
 ``TemplateResponse`` objects
 ============================
 
-.. class:: TemplateResponse()
+.. class:: TemplateResponse
 
     ``TemplateResponse`` is a subclass of
     :class:`~django.template.response.SimpleTemplateResponse` that knows about

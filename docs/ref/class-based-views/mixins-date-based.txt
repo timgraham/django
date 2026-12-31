@@ -212,7 +212,7 @@ Date-based mixins
         :attr:`~BaseDateListView.allow_empty` and
         :attr:`~DateMixin.allow_future`.
 
-    .. method:: get_prev_week(date)
+    .. method:: get_previous_week(date)
 
         Returns a date object containing the first day of the week before the
         date provided. This function can also return ``None`` or raise an

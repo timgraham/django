@@ -321,7 +321,7 @@ For example::
 ``from_queryset()``
 ~~~~~~~~~~~~~~~~~~~
 
-.. classmethod:: from_queryset(queryset_class)
+.. classmethod:: from_queryset(queryset_class, class_name=None)
 
 For advanced usage you might want both a custom ``Manager`` and a custom
 ``QuerySet``. You can do that by calling ``Manager.from_queryset()`` which

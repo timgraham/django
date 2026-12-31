@@ -1052,7 +1052,7 @@ actually exist in the cache (and haven't expired):
     >>> cache.get_many(["a", "b", "c"])
     {'a': 1, 'b': 2, 'c': 3}
 
-.. method:: cache.set_many(dict, timeout)
+.. method:: cache.set_many(data, timeout=DEFAULT_TIMEOUT, version=None)
 
 To set multiple values more efficiently, use ``set_many()`` to pass a
 dictionary of key-value pairs:

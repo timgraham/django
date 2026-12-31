@@ -30,7 +30,7 @@ General-purpose aggregation functions
 ``ArrayAgg``
 ------------
 
-.. class:: ArrayAgg(expression, distinct=False, filter=None, default=None, order_by=(), **extra)
+.. class:: ArrayAgg(expression, *, distinct=False, filter=None, default=None, order_by=None, **extra)
 
     Returns a list of values, including nulls, concatenated into an array, or
     ``default`` if there are no values.
@@ -57,7 +57,7 @@ General-purpose aggregation functions
 ``BitAnd``
 ----------
 
-.. class:: BitAnd(expression, filter=None, default=None, **extra)
+.. class:: BitAnd(expression, *, filter=None, default=None, **extra)
 
     Returns an ``int`` of the bitwise ``AND`` of all non-null input values, or
     ``default`` if all values are null.
@@ -70,7 +70,7 @@ General-purpose aggregation functions
 ``BitOr``
 ---------
 
-.. class:: BitOr(expression, filter=None, default=None, **extra)
+.. class:: BitOr(expression, *, filter=None, default=None, **extra)
 
     Returns an ``int`` of the bitwise ``OR`` of all non-null input values, or
     ``default`` if all values are null.
@@ -83,7 +83,7 @@ General-purpose aggregation functions
 ``BitXor``
 ----------
 
-.. class:: BitXor(expression, filter=None, default=None, **extra)
+.. class:: BitXor(expression, *, filter=None, default=None, **extra)
 
     Returns an ``int`` of the bitwise ``XOR`` of all non-null input values, or
     ``default`` if all values are null.
@@ -96,7 +96,7 @@ General-purpose aggregation functions
 ``BoolAnd``
 -----------
 
-.. class:: BoolAnd(expression, filter=None, default=None, **extra)
+.. class:: BoolAnd(expression, *, filter=None, default=None, **extra)
 
     Returns ``True``, if all input values are true, ``default`` if all values
     are null or if there are no values, otherwise ``False``.
@@ -120,7 +120,7 @@ General-purpose aggregation functions
 ``BoolOr``
 ----------
 
-.. class:: BoolOr(expression, filter=None, default=None, **extra)
+.. class:: BoolOr(expression, *, filter=None, default=None, **extra)
 
     Returns ``True`` if at least one input value is true, ``default`` if all
     values are null or if there are no values, otherwise ``False``.
@@ -144,7 +144,7 @@ General-purpose aggregation functions
 ``JSONBAgg``
 ------------
 
-.. class:: JSONBAgg(expressions, distinct=False, filter=None, default=None, order_by=(), **extra)
+.. class:: JSONBAgg(expression, *, distinct=False, filter=None, default=None, order_by=None, **extra)
 
     Returns the input values as a ``JSON`` array, or ``default`` if there are
     no values. You can query the result using :lookup:`key and index lookups
@@ -193,7 +193,7 @@ General-purpose aggregation functions
 ``StringAgg``
 -------------
 
-.. class:: StringAgg(expression, delimiter, distinct=False, filter=None, default=None, order_by=())
+.. class:: StringAgg(expression, delimiter, *, distinct=False, filter=None, default=None, order_by=None, **extra)
 
     .. deprecated:: 6.0
 
@@ -268,7 +268,7 @@ field or an expression returning a numeric data. Both are required.
 ``Corr``
 --------
 
-.. class:: Corr(y, x, filter=None, default=None)
+.. class:: Corr(y, x, output_field=None, filter=None, default=None)
 
     Returns the correlation coefficient as a ``float``, or ``default`` if there
     aren't any matching rows.
@@ -290,7 +290,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrAvgX``
 ------------
 
-.. class:: RegrAvgX(y, x, filter=None, default=None)
+.. class:: RegrAvgX(y, x, output_field=None, filter=None, default=None)
 
     Returns the average of the independent variable (``sum(x)/N``) as a
     ``float``, or ``default`` if there aren't any matching rows.
@@ -298,7 +298,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrAvgY``
 ------------
 
-.. class:: RegrAvgY(y, x, filter=None, default=None)
+.. class:: RegrAvgY(y, x, output_field=None, filter=None, default=None)
 
     Returns the average of the dependent variable (``sum(y)/N``) as a
     ``float``, or ``default`` if there aren't any matching rows.
@@ -306,7 +306,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrCount``
 -------------
 
-.. class:: RegrCount(y, x, filter=None)
+.. class:: RegrCount(y, x, output_field=None, filter=None)
 
     Returns an ``int`` of the number of input rows in which both expressions
     are not null.
@@ -318,7 +318,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrIntercept``
 -----------------
 
-.. class:: RegrIntercept(y, x, filter=None, default=None)
+.. class:: RegrIntercept(y, x, output_field=None, filter=None, default=None)
 
     Returns the y-intercept of the least-squares-fit linear equation determined
     by the ``(x, y)`` pairs as a ``float``, or ``default`` if there aren't any
@@ -327,7 +327,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrR2``
 ----------
 
-.. class:: RegrR2(y, x, filter=None, default=None)
+.. class:: RegrR2(y, x, output_field=None, filter=None, default=None)
 
     Returns the square of the correlation coefficient as a ``float``, or
     ``default`` if there aren't any matching rows.
@@ -335,7 +335,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrSlope``
 -------------
 
-.. class:: RegrSlope(y, x, filter=None, default=None)
+.. class:: RegrSlope(y, x, output_field=None, filter=None, default=None)
 
     Returns the slope of the least-squares-fit linear equation determined
     by the ``(x, y)`` pairs as a ``float``, or ``default`` if there aren't any
@@ -344,7 +344,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrSXX``
 -----------
 
-.. class:: RegrSXX(y, x, filter=None, default=None)
+.. class:: RegrSXX(y, x, output_field=None, filter=None, default=None)
 
     Returns ``sum(x^2) - sum(x)^2/N`` ("sum of squares" of the independent
     variable) as a ``float``, or ``default`` if there aren't any matching rows.
@@ -352,7 +352,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrSXY``
 -----------
 
-.. class:: RegrSXY(y, x, filter=None, default=None)
+.. class:: RegrSXY(y, x, output_field=None, filter=None, default=None)
 
     Returns ``sum(x*y) - sum(x) * sum(y)/N`` ("sum of products" of independent
     times dependent variable) as a ``float``, or ``default`` if there aren't
@@ -361,7 +361,7 @@ field or an expression returning a numeric data. Both are required.
 ``RegrSYY``
 -----------
 
-.. class:: RegrSYY(y, x, filter=None, default=None)
+.. class:: RegrSYY(y, x, output_field=None, filter=None, default=None)
 
     Returns ``sum(y^2) - sum(y)^2/N`` ("sum of squares" of the dependent
     variable) as a ``float``, or ``default`` if there aren't any matching rows.

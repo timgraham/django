@@ -218,8 +218,8 @@ You can edit it multiple times.
 
       Example: ``await request.session.aset('fav_color', 'red')``
 
-    .. method:: update(dict)
-    .. method:: aupdate(dict)
+    .. method:: update(dict_)
+    .. method:: aupdate(dict_)
 
       *Asynchronous version*: ``aupdate()``
 
@@ -252,8 +252,8 @@ You can edit it multiple times.
 
       *Asynchronous version*: ``aitems()``
 
-    .. method:: setdefault()
-    .. method:: asetdefault()
+    .. method:: setdefault(key, value)
+    .. method:: asetdefault(key, value)
 
       *Asynchronous version*: ``asetdefault()``
 
@@ -334,8 +334,8 @@ You can edit it multiple times.
       purposes. Session expiration is computed from the last time the
       session was *modified*.
 
-    .. method:: get_expiry_age()
-    .. method:: aget_expiry_age()
+    .. method:: get_expiry_age(**kwargs)
+    .. method:: aget_expiry_age(**kwargs)
 
       *Asynchronous version*: ``aget_expiry_age()``
 
@@ -366,8 +366,8 @@ You can edit it multiple times.
 
             expires_at = modification + timedelta(seconds=settings.SESSION_COOKIE_AGE)
 
-    .. method:: get_expiry_date()
-    .. method:: aget_expiry_date()
+    .. method:: get_expiry_date(**kwargs)
+    .. method:: aget_expiry_date(**kwargs)
 
       *Asynchronous version*: ``aget_expiry_date()``
 

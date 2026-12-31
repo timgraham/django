@@ -493,7 +493,7 @@ dictionary syntax:
     with a value of ``default`` and returns ``default``.
 
 .. method:: Context.pop()
-.. method:: Context.push()
+.. method:: Context.push(*args, **kwargs)
 .. exception:: ContextPopException
 
 A ``Context`` object is a stack. That is, you can ``push()`` and ``pop()`` it.

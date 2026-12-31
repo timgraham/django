@@ -95,7 +95,7 @@ registry. Checks should be registered in a file that's loaded when your
 application is loaded; for example, in the :meth:`AppConfig.ready()
 <django.apps.AppConfig.ready>` method.
 
-.. function:: register(*tags)(function)
+.. function:: register(*tags, **kwargs)(function)
 
 You can pass as many tags to ``register`` as you want in order to label your
 check. Tagging checks is useful since it allows you to run only a certain

@@ -84,8 +84,8 @@ Related objects reference
         dictionary and they will be evaluated once before creating any
         intermediate instance(s).
 
-    .. method:: create(through_defaults=None, **kwargs)
-    .. method:: acreate(through_defaults=None, **kwargs)
+    .. method:: create(*, through_defaults=None, **kwargs)
+    .. method:: acreate(*, through_defaults=None, **kwargs)
 
         *Asynchronous version*: ``acreate``
 
@@ -164,8 +164,8 @@ Related objects reference
         For many-to-many relationships, the ``bulk`` keyword argument doesn't
         exist.
 
-    .. method:: clear(bulk=True)
-    .. method:: aclear(bulk=True)
+    .. method:: clear(*, bulk=True)
+    .. method:: aclear(*, bulk=True)
 
         *Asynchronous version*: ``aclear``
 
@@ -186,8 +186,8 @@ Related objects reference
         For many-to-many relationships, the ``bulk`` keyword argument doesn't
         exist.
 
-    .. method:: set(objs, bulk=True, clear=False, through_defaults=None)
-    .. method:: aset(objs, bulk=True, clear=False, through_defaults=None)
+    .. method:: set(objs, *, bulk=True, clear=False, through_defaults=None)
+    .. method:: aset(objs, *, bulk=True, clear=False, through_defaults=None)
 
         *Asynchronous version*: ``aset``
 

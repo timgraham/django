@@ -653,7 +653,7 @@ The following backends are available in :mod:`django.contrib.auth.backends`:
         Returns whether the ``user_obj`` has any permissions on the app
         ``app_label``.
 
-    .. method:: user_can_authenticate()
+    .. method:: user_can_authenticate(user)
 
         Returns whether the user is allowed to authenticate. To match the
         behavior of :meth:`.AuthenticationForm.confirm_login_allowed`, this
@@ -750,7 +750,7 @@ The following backends are available in :mod:`django.contrib.auth.backends`:
         if it wasn't provided to :func:`~django.contrib.auth.authenticate`
         (which passes it on to the backend).
 
-    .. method:: user_can_authenticate()
+    .. method:: user_can_authenticate(user)
 
         Returns whether the user is allowed to authenticate. This method
         returns ``False`` for users with :attr:`is_active=False

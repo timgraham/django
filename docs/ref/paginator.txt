@@ -116,7 +116,7 @@ Methods
     by calling ``int()``. Raises :exc:`EmptyPage` if the given page number
     doesn't exist.
 
-.. method:: Paginator.get_elided_page_range(number, *, on_each_side=3, on_ends=2)
+.. method:: Paginator.get_elided_page_range(number=1, *, on_each_side=3, on_ends=2)
 
     Returns a 1-based list of page numbers similar to
     :attr:`Paginator.page_range`, but may add an ellipsis to either or both

@@ -76,7 +76,7 @@ and ``weight`` parameters.
 ``SearchQuery``
 ===============
 
-.. class:: SearchQuery(value, config=None, search_type='plain')
+.. class:: SearchQuery(value, output_field=None, *, config=None, invert=False, search_type='plain')
 
 ``SearchQuery`` translates the terms the user provides into a search query
 object that the database compares to a search vector. By default, all the words
@@ -170,7 +170,7 @@ normalization options`_.
 ``SearchHeadline``
 ==================
 
-.. class:: SearchHeadline(expression, query, config=None, start_sel=None, stop_sel=None, max_words=None, min_words=None, short_word=None, highlight_all=None, max_fragments=None, fragment_delimiter=None)
+.. class:: SearchHeadline(expression, query, *, config=None, start_sel=None, stop_sel=None, max_words=None, min_words=None, short_word=None, highlight_all=None, max_fragments=None, fragment_delimiter=None)
 
 Accepts a single text field or an expression, a query, a config, and a set of
 options. Returns highlighted search results.

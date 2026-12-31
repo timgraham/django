@@ -129,7 +129,7 @@ Making requests
 
 Use the ``django.test.Client`` class to make requests.
 
-.. class:: Client(enforce_csrf_checks=False, raise_request_exception=True, json_encoder=DjangoJSONEncoder, *, headers=None, query_params=None, **defaults)
+.. class:: Client(enforce_csrf_checks=False, raise_request_exception=True, *, json_encoder=DjangoJSONEncoder, headers=None, query_params=None, **defaults)
 
     A testing HTTP client. Takes several arguments that can customize behavior.
 
@@ -996,7 +996,7 @@ It also provides an additional method:
     creating deep copies with :func:`copy.deepcopy` in order to isolate them
     from alterations performed by each test methods.
 
-.. classmethod:: TestCase.captureOnCommitCallbacks(using=DEFAULT_DB_ALIAS, execute=False)
+.. classmethod:: TestCase.captureOnCommitCallbacks(*, using=DEFAULT_DB_ALIAS, execute=False)
 
     Returns a context manager that captures :func:`transaction.on_commit()
     <django.db.transaction.on_commit>` callbacks for the given database
@@ -1374,7 +1374,7 @@ Overriding settings
     tests. Don't manipulate ``django.conf.settings`` directly as Django won't
     restore the original values after such manipulations.
 
-.. method:: SimpleTestCase.settings()
+.. method:: SimpleTestCase.settings(**kwargs)
 
 For testing purposes it's often useful to change a setting temporarily and
 revert to the original value after running the testing code. For this use case
@@ -1398,7 +1398,7 @@ Django provides a standard :ref:`context manager <context-managers>` called
 This example will override the :setting:`LOGIN_URL` setting for the code
 in the ``with`` block and reset its value to the previous state afterward.
 
-.. method:: SimpleTestCase.modify_settings()
+.. method:: SimpleTestCase.modify_settings(**kwargs)
 
 It can prove unwieldy to redefine settings that contain a list of values. In
 practice, adding or removing values is often sufficient. Django provides the
@@ -1746,7 +1746,7 @@ your test suite.
     attribute ordering is not significant. See
     :meth:`~SimpleTestCase.assertHTMLEqual` for more details.
 
-.. method:: SimpleTestCase.assertTemplateUsed(response, template_name, msg_prefix='', count=None)
+.. method:: SimpleTestCase.assertTemplateUsed(response=None, template_name=None, msg_prefix='', count=None)
 
     Asserts that the template with the given name was used in rendering the
     response.
@@ -1767,7 +1767,7 @@ your test suite.
         with self.assertTemplateUsed(template_name="index.html"):
             render_to_string("index.html")
 
-.. method:: SimpleTestCase.assertTemplateNotUsed(response, template_name, msg_prefix='')
+.. method:: SimpleTestCase.assertTemplateNotUsed(response=None, template_name=None, msg_prefix='')
 
     Asserts that the template with the given name was *not* used in rendering
     the response.
@@ -1923,13 +1923,13 @@ your test suite.
 
     Output in case of error can be customized with the ``msg`` argument.
 
-.. method:: TransactionTestCase.assertNumQueries(num, func, *args, **kwargs)
+.. method:: TransactionTestCase.assertNumQueries(num, func=None, *args, using=DEFAULT_DB_ALIAS, **kwargs)
 
     Asserts that when ``func`` is called with ``*args`` and ``**kwargs`` that
     ``num`` database queries are executed.
 
-    If a ``"using"`` key is present in ``kwargs`` it is used as the database
-    alias for which to check the number of queries::
+    If the ``using`` argument is provided, it is used as the database alias for
+    which to check the number of queries::
 
         self.assertNumQueries(7, my_function, using="non_default_db")
 

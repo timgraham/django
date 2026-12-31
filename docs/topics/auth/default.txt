@@ -687,7 +687,7 @@ When :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` is
 installed, all views require authentication by default. Some views, such as the
 login view, may need to disable this behavior.
 
-.. function:: login_not_required()
+.. function:: login_not_required(view_func)
 
     Allows unauthenticated requests to this view when
     :class:`~django.contrib.auth.middleware.LoginRequiredMiddleware` is

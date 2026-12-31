@@ -38,7 +38,7 @@ option.
 ``BaseConstraint``
 ==================
 
-.. class:: BaseConstraint(* name, violation_error_code=None, violation_error_message=None)
+.. class:: BaseConstraint(*, name, violation_error_code=None, violation_error_message=None)
 
     Base class for all constraints. Subclasses must implement
     ``constraint_sql()``, ``create_sql()``, ``remove_sql()`` and

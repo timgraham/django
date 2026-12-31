@@ -886,13 +886,13 @@ admin to control access of the user to admin content:
 
     Returns ``True`` if the user account is currently active.
 
-.. method:: has_perm(perm, obj=None):
+.. method:: has_perm(perm, obj=None)
 
     Returns ``True`` if the user has the named permission. If ``obj`` is
     provided, the permission needs to be checked against a specific object
     instance.
 
-.. method:: has_module_perms(app_label):
+.. method:: has_module_perms(app_label)
 
     Returns ``True`` if the user has permission to access models in
     the given app.

@@ -214,7 +214,7 @@ attachments and multiple content types.
 ``send_mail()``
 ---------------
 
-.. function:: send_mail(subject, message, from_email, recipient_list, *, fail_silently=False, auth_user=None, auth_password=None, connection=None, html_message=None)
+.. function:: send_mail(subject, message, from_email, recipient_list, *, fail_silently=False, auth_user=None, auth_password=None, connection=None, html_message=None, using=None)
 
 ``django.core.mail.send_mail()`` sends a single email message.
 
@@ -641,7 +641,7 @@ email backend API :ref:`provides an alternative
         is sent. If you add another way to specify recipients in your class,
         they need to be returned from this method as well.
 
-    .. method:: attach(filename, content, mimetype)
+    .. method:: attach(filename=None, content=None, mimetype=None)
                 attach(mimepart)
 
         Creates a new attachment and adds it to the message. There are two ways

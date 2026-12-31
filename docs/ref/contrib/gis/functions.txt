@@ -103,7 +103,7 @@ it provides index-assisted nearest-neighbor result sets.
 ``Length``
 ----------
 
-.. class:: Length(expression, spheroid=True, **extra)
+.. class:: Length(expr1, spheroid=True, **extra)
 
 *Availability*: MariaDB, `MySQL
 <https://dev.mysql.com/doc/refman/en/gis-linestring-property-functions.html#function_st-length>`__,
@@ -299,7 +299,7 @@ are returned unchanged.
 ``MakeValid``
 -------------
 
-.. class:: MakeValid(expr)
+.. class:: MakeValid(expr, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_MakeValid.html>`__,
 SpatiaLite (LWGEOM/RTTOPO)
@@ -613,7 +613,7 @@ Miscellaneous
 ``IsEmpty``
 -----------
 
-.. class:: IsEmpty(expr)
+.. class:: IsEmpty(expr, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_IsEmpty.html>`__,
 SpatiaLite
@@ -628,7 +628,7 @@ geometry. Returns ``True`` if its value is empty and ``False`` otherwise.
 ``IsValid``
 -----------
 
-.. class:: IsValid(expr)
+.. class:: IsValid(expr, **extra)
 
 *Availability*: MariaDB, `MySQL
 <https://dev.mysql.com/doc/refman/en/spatial-convenience-functions.html#function_st-isvalid>`__,
@@ -640,7 +640,7 @@ Returns ``True`` if its value is a valid geometry and ``False`` otherwise.
 ``GeometryType``
 ----------------
 
-.. class:: GeometryType(expr)
+.. class:: GeometryType(expr, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/GeometryType.html>`__,
 Oracle 23c+, MariaDB, MySQL, SpatiaLite

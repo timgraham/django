@@ -408,7 +408,7 @@ Checking if the field data has changed
 ``has_changed()``
 -----------------
 
-.. method:: Field.has_changed()
+.. method:: Field.has_changed(initial, data)
 
 The ``has_changed()`` method is used to determine if the field value has
 changed from the initial value. Returns ``True`` or ``False``.
@@ -1217,7 +1217,7 @@ Slightly complex built-in ``Field`` classes
 ``MultiValueField``
 -------------------
 
-.. class:: MultiValueField(fields=(), **kwargs)
+.. class:: MultiValueField(fields, **kwargs)
 
     * Default widget: :class:`TextInput`
     * Empty value: ``''`` (an empty string)

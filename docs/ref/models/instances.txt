@@ -443,8 +443,8 @@ Saving objects
 
 To save an object back to the database, call ``save()``:
 
-.. method:: Model.save(*, force_insert=False, force_update=False, using=DEFAULT_DB_ALIAS, update_fields=None)
-.. method:: Model.asave(*, force_insert=False, force_update=False, using=DEFAULT_DB_ALIAS, update_fields=None)
+.. method:: Model.save(*, force_insert=False, force_update=False, using=None, update_fields=None)
+.. method:: Model.asave(*, force_insert=False, force_update=False, using=None, update_fields=None)
 
 *Asynchronous version*: ``asave()``
 
@@ -704,8 +704,8 @@ value, the field will be added to the updated fields.
 Deleting objects
 ================
 
-.. method:: Model.delete(using=DEFAULT_DB_ALIAS, keep_parents=False)
-.. method:: Model.adelete(using=DEFAULT_DB_ALIAS, keep_parents=False)
+.. method:: Model.delete(using=None, keep_parents=False)
+.. method:: Model.adelete(using=None, keep_parents=False)
 
 *Asynchronous version*: ``adelete()``
 
@@ -786,7 +786,7 @@ For example::
 ``__eq__()``
 ------------
 
-.. method:: Model.__eq__()
+.. method:: Model.__eq__(other)
 
 The equality method is defined such that instances with the same primary
 key value and the same concrete class are considered equal, except that

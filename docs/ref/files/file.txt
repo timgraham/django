@@ -10,7 +10,7 @@ for basic file handling in Django.
 The ``File`` class
 ==================
 
-.. class:: File(file_object, name=None)
+.. class:: File(file, name=None)
 
     The :class:`File` class is a thin wrapper around a Python
     :term:`file object` with some Django-specific additions.
@@ -108,7 +108,7 @@ The ``ContentFile`` class
 The ``ImageFile`` class
 =======================
 
-.. class:: ImageFile(file_object, name=None)
+.. class:: ImageFile(file, name=None)
 
     Django provides a built-in class specifically for images.
     :class:`django.core.files.images.ImageFile` inherits all the attributes

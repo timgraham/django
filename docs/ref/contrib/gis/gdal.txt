@@ -64,7 +64,7 @@ points, polygons, etc.), as well as the names and types of any
 additional fields (:class:`Field`) of data that may be associated with
 each feature in that layer.
 
-.. class:: DataSource(ds_input, encoding='utf-8')
+.. class:: DataSource(ds_input, ds_driver=False, write=False, encoding='utf-8')
 
     The constructor for ``DataSource`` only requires one parameter: the path of
     the file you want to read. However, OGR also supports a variety of more
@@ -275,9 +275,9 @@ __ https://gdal.org/drivers/vector/
         >>> len(layer)
         3
 
-    .. method:: get_fields()
+    .. method:: get_fields(field_name)
 
-    A method that returns a list of the values of a given field for each
+    A method that returns a list of the values of the given field for each
     feature in the layer:
 
     .. code-block:: pycon
@@ -461,7 +461,7 @@ __ https://gdal.org/drivers/vector/
         >>> city["Density"].as_double()
         874.7
 
-    .. method:: as_int()
+    .. method:: as_int(is_64=False)
 
     Returns the value of the field as an integer:
 
@@ -555,7 +555,7 @@ coordinate transformation:
     :class:`Polygon`, or the geometries in a :class:`GeometryCollection`.
     Not applicable to other geometry types.
 
-    .. method:: __getitem__()
+    .. method:: __getitem__(index)
 
     Returns the point at the specified index for a :class:`LineString`, the
     interior ring at the specified index for a :class:`Polygon`, or the
@@ -828,7 +828,7 @@ coordinate transformation:
     Returns ``True`` if this geometry overlaps the other, otherwise returns
     ``False``.
 
-    .. method:: boundary()
+    .. attribute:: boundary
 
     The boundary of this geometry, as a new :class:`OGRGeometry` object.
 
@@ -837,22 +837,22 @@ coordinate transformation:
     The smallest convex polygon that contains this geometry, as a new
     :class:`OGRGeometry` object.
 
-    .. method:: difference()
+    .. method:: difference(other)
 
     Returns the region consisting of the difference of this geometry and
     the other, as a new :class:`OGRGeometry` object.
 
-    .. method:: intersection()
+    .. method:: intersection(other)
 
     Returns the region consisting of the intersection of this geometry and
     the other, as a new :class:`OGRGeometry` object.
 
-    .. method:: sym_difference()
+    .. method:: sym_difference(other)
 
     Returns the region consisting of the symmetric difference of this
     geometry and the other, as a new :class:`OGRGeometry` object.
 
-    .. method:: union()
+    .. method:: union(other)
 
     Returns the region consisting of the union of this geometry and
     the other, as a new :class:`OGRGeometry` object.
@@ -1069,7 +1069,7 @@ Coordinate System Objects
 ``SpatialReference``
 --------------------
 
-.. class:: SpatialReference(srs_input)
+.. class:: SpatialReference(srs_input='', srs_type='user', axis_order=None)
 
     Spatial reference objects are initialized on the given ``srs_input``,
     which may be one of the following:
@@ -1819,7 +1819,7 @@ bands: one for red, one for green, and one for blue.
         because both correspond to the integer 16, but only
         ``GCI_YCbCr_CrBand`` is returned as a string.
 
-    .. method:: data(data=None, offset=None, size=None, shape=None)
+    .. method:: data(data=None, offset=None, size=None, shape=None, as_memoryview=False)
 
         The accessor to the pixel values of the ``GDALBand``. Returns the
         complete data array if no parameters are provided. A subset of the

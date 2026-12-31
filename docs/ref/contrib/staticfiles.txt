@@ -471,7 +471,7 @@ developing locally. Thus, the ``staticfiles`` app ships with a
 **quick and dirty helper view** that you can use to serve files locally in
 development.
 
-.. function:: views.serve(request, path)
+.. function:: views.serve(request, path, insecure=False, **kwargs)
 
 This view function serves static files in development.
 
@@ -514,7 +514,7 @@ Note, the beginning of the pattern (``r'^static/'``) should be your
 Since this is a bit finicky, there's also a helper function that'll do this for
 you:
 
-.. function:: urls.staticfiles_urlpatterns()
+.. function:: urls.staticfiles_urlpatterns(prefix=None)
 
 This will return the proper URL pattern for serving static files to your
 already defined pattern list. Use it like this::

@@ -672,10 +672,10 @@ Other Properties & Methods
     This method returns a :class:`GEOSGeometry` that is a clone of the
     original.
 
-.. method:: GEOSGeometry.distance(geom)
+.. method:: GEOSGeometry.distance(other)
 
     Returns the distance between the closest points on this geometry and the
-    given ``geom`` (another :class:`GEOSGeometry` object).
+    ``other`` :class:`GEOSGeometry` object.
 
     .. note::
 

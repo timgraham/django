@@ -33,15 +33,15 @@ a :class:`django.http.HttpResponseNotAllowed` if the conditions are not met.
 
     Note that request methods should be in uppercase.
 
-.. function:: require_GET()
+.. function:: require_GET(func)
 
     Decorator to require that a view only accepts the GET method.
 
-.. function:: require_POST()
+.. function:: require_POST(func)
 
     Decorator to require that a view only accepts the POST method.
 
-.. function:: require_safe()
+.. function:: require_safe(func)
 
     Decorator to require that a view only accepts the GET, HEAD, and QUERY
     methods. These methods are commonly considered "safe" because they should
@@ -67,7 +67,7 @@ control caching behavior on particular views.
 
 .. function:: condition(etag_func=None, last_modified_func=None)
 
-.. function:: conditional_page()
+.. function:: conditional_page(view_func)
 
     This decorator provides the conditional GET operation handling of
     :class:`~django.middleware.http.ConditionalGetMiddleware` to a view.
@@ -88,7 +88,7 @@ GZip compression
 The decorators in :mod:`django.views.decorators.gzip` control content
 compression on a per-view basis.
 
-.. function:: gzip_page()
+.. function:: gzip_page(view_func)
 
     This decorator compresses content if the browser allows gzip compression.
     It sets the ``Vary`` header accordingly, so that caches will base their
@@ -144,7 +144,7 @@ Common
 The decorators in :mod:`django.views.decorators.common` allow per-view
 customization of :class:`~django.middleware.common.CommonMiddleware` behavior.
 
-.. function:: no_append_slash()
+.. function:: no_append_slash(view_func)
 
     This decorator allows individual views to be excluded from
     :setting:`APPEND_SLASH` URL normalization.

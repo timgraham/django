@@ -342,7 +342,7 @@ functions.
 
 The ``Func`` API is as follows:
 
-.. class:: Func(*expressions, **extra)
+.. class:: Func(*expressions, output_field=None, **extra)
 
     .. attribute:: function
 
@@ -607,7 +607,7 @@ expressions. For more details see :doc:`/ref/models/conditional-expressions`.
 ``Subquery()`` expressions
 --------------------------
 
-.. class:: Subquery(queryset, output_field=None)
+.. class:: Subquery(queryset, output_field=None, **extra)
 
 You can add an explicit subquery to a ``QuerySet`` using the ``Subquery``
 expression.
@@ -642,7 +642,7 @@ On PostgreSQL, the SQL looks like:
 Referencing columns from the outer queryset
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. class:: OuterRef(field)
+.. class:: OuterRef(name)
 
 Use ``OuterRef`` when a queryset in a ``Subquery`` needs to refer to a field
 from the outer query or its transform. It acts like an :class:`F` expression
@@ -697,7 +697,7 @@ row: the email address of the most recently created comment.
 ``Exists()`` subqueries
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-.. class:: Exists(queryset)
+.. class:: Exists(queryset, **kwargs)
 
 ``Exists`` is a ``Subquery`` subclass that uses an SQL ``EXISTS`` statement. In
 many cases it will perform better than a subquery since the database is able to
@@ -1156,7 +1156,7 @@ calling the appropriate methods on the wrapped expression.
           >>> Sum(F("foo")).get_source_expressions()
           [F('foo')]
 
-    .. method:: set_source_expressions(expressions)
+    .. method:: set_source_expressions(exprs)
 
         Takes a list of expressions and stores them such that
         ``get_source_expressions()`` can return them.
@@ -1191,14 +1191,14 @@ calling the appropriate methods on the wrapped expression.
         nested expressions. ``F()`` objects, in particular, hold a reference
         to a column.
 
-    .. method:: asc(nulls_first=None, nulls_last=None)
+    .. method:: asc(*, nulls_first=None, nulls_last=None)
 
         Returns the expression ready to be sorted in ascending order.
 
         ``nulls_first`` and ``nulls_last`` define how null values are sorted.
         See :ref:`using-f-to-sort-null-values` for example usage.
 
-    .. method:: desc(nulls_first=None, nulls_last=None)
+    .. method:: desc(*, nulls_first=None, nulls_last=None)
 
         Returns the expression ready to be sorted in descending order.
 

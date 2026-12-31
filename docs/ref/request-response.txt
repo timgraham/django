@@ -729,7 +729,7 @@ In addition, ``QueryDict`` has the following methods:
         >>> q.lists()
         [('a', ['1', '2', '3'])]
 
-.. method:: QueryDict.pop(key)
+.. method:: QueryDict.pop(key, *args)
 
     Returns a list of values for the given key and removes them from the
     dictionary. Raises ``KeyError`` if the key does not exist. For example:
@@ -958,7 +958,7 @@ Attributes
 Methods
 -------
 
-.. method:: HttpResponse.__init__(content=b'', content_type=None, status=200, reason=None, charset=None, headers=None)
+.. method:: HttpResponse.__init__(content=b'', content_type=None, status=None, reason=None, charset=None, headers=None)
 
     Instantiates an ``HttpResponse`` object with the given page content,
     content type, and headers.
@@ -975,8 +975,9 @@ Methods
     ``"text/html; charset=utf-8"``.
 
     ``status`` is the :rfc:`HTTP status code <9110#section-15>` for the
-    response. You can use Python's :class:`http.HTTPStatus` for meaningful
-    aliases, such as ``HTTPStatus.NO_CONTENT``.
+    response. Defaults to ``200``. You can use Python's
+    :class:`http.HTTPStatus` for meaningful aliases, such as
+    ``HTTPStatus.NO_CONTENT``.
 
     ``reason`` is the HTTP response phrase. If not provided, a default phrase
     will be used.
@@ -1441,7 +1442,7 @@ returning the ``StreamingHttpResponse`` object, then you may also want to
 ``FileResponse`` objects
 ========================
 
-.. class:: FileResponse(open_file, as_attachment=False, filename='', **kwargs)
+.. class:: FileResponse(open_file, *, as_attachment=False, filename='', **kwargs)
 
     :class:`FileResponse` is a subclass of :class:`StreamingHttpResponse`
     optimized for binary files. It uses :pep:`wsgi.file_wrapper

@@ -189,7 +189,7 @@ result in a database error.
 ``NullIf``
 ----------
 
-.. class:: NullIf(expression1, expression2)
+.. class:: NullIf(expression1, expression2, **extra)
 
 Accepts two expressions and returns ``None`` if they are equal, otherwise
 returns ``expression1``.
@@ -348,40 +348,40 @@ Usage example:
 ``DateField`` extracts
 ~~~~~~~~~~~~~~~~~~~~~~
 
-.. class:: ExtractYear(expression, tzinfo=None, **extra)
+.. class:: ExtractYear(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'year'
 
-.. class:: ExtractIsoYear(expression, tzinfo=None, **extra)
+.. class:: ExtractIsoYear(expression, *, tzinfo=None, **extra)
 
     Returns the ISO-8601 week-numbering year.
 
     .. attribute:: lookup_name = 'iso_year'
 
-.. class:: ExtractMonth(expression, tzinfo=None, **extra)
+.. class:: ExtractMonth(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'month'
 
-.. class:: ExtractDay(expression, tzinfo=None, **extra)
+.. class:: ExtractDay(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'day'
 
-.. class:: ExtractWeekDay(expression, tzinfo=None, **extra)
+.. class:: ExtractWeekDay(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'week_day'
 
-.. class:: ExtractIsoWeekDay(expression, tzinfo=None, **extra)
+.. class:: ExtractIsoWeekDay(expression, *, tzinfo=None, **extra)
 
     Returns the ISO-8601 week day with day 1 being Monday and day 7 being
     Sunday.
 
     .. attribute:: lookup_name = 'iso_week_day'
 
-.. class:: ExtractWeek(expression, tzinfo=None, **extra)
+.. class:: ExtractWeek(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'week'
 
-.. class:: ExtractQuarter(expression, tzinfo=None, **extra)
+.. class:: ExtractQuarter(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'quarter'
 
@@ -443,15 +443,15 @@ that deal with date-parts can be used with ``DateField``:
 In addition to the following, all extracts for ``DateField`` listed above may
 also be used on ``DateTimeField``\s .
 
-.. class:: ExtractHour(expression, tzinfo=None, **extra)
+.. class:: ExtractHour(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'hour'
 
-.. class:: ExtractMinute(expression, tzinfo=None, **extra)
+.. class:: ExtractMinute(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'minute'
 
-.. class:: ExtractSecond(expression, tzinfo=None, **extra)
+.. class:: ExtractSecond(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'second'
 
@@ -558,7 +558,7 @@ way, and takes priority over an active timezone:
 ``Now``
 -------
 
-.. class:: Now()
+.. class:: Now(**extra)
 
 Returns the database server's current date and time when the query is executed,
 typically using the SQL ``CURRENT_TIMESTAMP``.
@@ -778,7 +778,7 @@ that deal with date-parts can be used with ``DateField``:
 ``DateTimeField`` truncation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. class:: TruncDate(expression, tzinfo=None, **extra)
+.. class:: TruncDate(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'date'
     .. attribute:: output_field = DateField()
@@ -787,7 +787,7 @@ that deal with date-parts can be used with ``DateField``:
 truncate function. It's also registered as a transform on  ``DateTimeField`` as
 ``__date``.
 
-.. class:: TruncTime(expression, tzinfo=None, **extra)
+.. class:: TruncTime(expression, *, tzinfo=None, **extra)
 
     .. attribute:: lookup_name = 'time'
     .. attribute:: output_field = TimeField()
@@ -921,7 +921,7 @@ JSON Functions
 ``JSONArray``
 -------------
 
-.. class:: JSONArray(*expressions)
+.. class:: JSONArray(*expressions, **extra)
 
 Accepts a list of field names or expressions and returns a JSON array
 containing those values.
@@ -1962,7 +1962,7 @@ UUID functions
 
 .. versionadded:: 6.1
 
-.. class:: UUID4()
+.. class:: UUID4(**extra)
 
 Generates a :rfc:`version 4 UUID <9562#section-5.4>`, which is random and is
 generated using a cryptographically secure method.
@@ -1977,7 +1977,7 @@ generated using a cryptographically secure method.
 
 .. versionadded:: 6.1
 
-.. class:: UUID7(shift=None)
+.. class:: UUID7(shift=None, **extra)
 
 Generates a :rfc:`version 7 UUID <9562#section-5.7>`, which starts with a
 time-based component.

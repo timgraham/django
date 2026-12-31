@@ -453,7 +453,7 @@ if ``atomic=True`` is passed to the ``RunPython`` operation.
     ``schema_editor.connection.alias``, where ``schema_editor`` is the second
     argument to your function).
 
-.. staticmethod:: RunPython.noop
+.. staticmethod:: RunPython.noop(apps, schema_editor)
 
     Pass the ``RunPython.noop`` method to ``code`` or ``reverse_code`` when
     you want the operation not to do anything in the given direction. This is

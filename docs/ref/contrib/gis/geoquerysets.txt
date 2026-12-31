@@ -926,7 +926,7 @@ Example:
 ``Collect``
 ~~~~~~~~~~~
 
-.. class:: Collect(geo_field, filter=None)
+.. class:: Collect(geo_field, *, filter=None, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_Collect.html>`__,
 MariaDB, MySQL, SpatiaLite
@@ -940,7 +940,7 @@ multi object, not caring about dissolving boundaries.
 ``Extent``
 ~~~~~~~~~~
 
-.. class:: Extent(geo_field, filter=None)
+.. class:: Extent(geo_field, *, filter=None, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_Extent.html>`__,
 Oracle, SpatiaLite
@@ -959,7 +959,7 @@ Example:
 ``Extent3D``
 ~~~~~~~~~~~~
 
-.. class:: Extent3D(geo_field, filter=None)
+.. class:: Extent3D(geo_field, *, filter=None, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_3DExtent.html>`__
 
@@ -978,7 +978,7 @@ Example:
 ``MakeLine``
 ~~~~~~~~~~~~
 
-.. class:: MakeLine(geo_field, filter=None)
+.. class:: MakeLine(geo_field, *, filter=None, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_MakeLine.html>`__,
 SpatiaLite
@@ -997,7 +997,7 @@ Example:
 ``Union``
 ~~~~~~~~~
 
-.. class:: Union(geo_field, filter=None)
+.. class:: Union(geo_field, *, filter=None, **extra)
 
 *Availability*: `PostGIS <https://postgis.net/docs/ST_Union.html>`__,
 Oracle, SpatiaLite
